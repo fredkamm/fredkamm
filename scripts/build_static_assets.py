@@ -29,13 +29,13 @@ def term(c):
   L=[[("$ ","#00b4ff"),("whoami",c["fg"])],[("const ",c["k"]),("fred",c["v"]),(" = {",c["fg"])],
    [("  role",c["p"]),(": ",c["fg"]),('"Vibe Coding Developer"',c["s"]),(",",c["fg"])],
    [("  location",c["p"]),(": ",c["fg"]),('"Pennsylvania"',c["s"]),(",",c["fg"])],
-   [("  focus",c["p"]),(": [",c["fg"]),('"full-stack apps", "client websites", "3D and games"',c["s"]),("],",c["fg"])],
-   [("  stack",c["p"]),(": [",c["fg"]),('"React", "TypeScript", "Python", "Cloudflare"',c["s"]),("],",c["fg"])],
-   [("  tools",c["p"]),(": [",c["fg"]),('"Cursor", "Grok Bot", "Blender", "Unreal"',c["s"]),("],",c["fg"])],
+   [("  focus",c["p"]),(": [",c["fg"]),('"web apps", "client websites", "3D &amp; UE5 games"',c["s"]),("],",c["fg"])],
+   [("  stack",c["p"]),(": [",c["fg"]),('"React", "TypeScript", "Cloudflare", "Blender", "UE5"',c["s"]),("],",c["fg"])],
+   [("  workflow",c["p"]),(": [",c["fg"]),('"Cursor", "Grok Bot"',c["s"]),("],",c["fg"])],
    [("  onGitHub",c["p"]),(": ",c["fg"]),('"since 2022"',c["s"])],[("};",c["fg"])]]
   rows=[];cw=8.6
   for i,l in enumerate(L):
-    n=sum(len(x) for x,_ in l);y=72+i*24;d=0.3+i*0.45
+    n=sum(len(x.replace("&amp;","&")) for x,_ in l);y=72+i*24;d=0.3+i*0.45
     sp="".join(f'<tspan fill="{col}">{x}</tspan>' for x,col in l)
     rows.append(f'<clipPath id="c{i}"><rect x="24" y="{y-17}" height="24" width="0"><animate attributeName="width" from="0" to="{n*cw+6:.0f}" begin="{d:.2f}s" dur="{max(.25,n*0.012):.2f}s" fill="freeze"/></rect></clipPath><text x="28" y="{y}" clip-path="url(#c{i})" xml:space="preserve">{sp}</text>')
   last=72+(len(L)-1)*24;H=last+28
