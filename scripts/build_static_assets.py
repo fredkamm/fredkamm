@@ -5,7 +5,7 @@ FONT="'Segoe UI',Helvetica,Arial,sans-serif";MONO="'Fira Code',Consolas,Menlo,mo
 def hero(c):
   vl="".join(f'<line x1="{450+(i-12)*18}" y1="140" x2="{450+(i-12)*140}" y2="260"/>' for i in range(25))
   hl="".join(f'<line x1="0" x2="900" y1="{y}" y2="{y}"/>' for y in (140,150,163,180,202,230,260))
-  return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" role="img" aria-label="Fred Kamm - Full-Stack Web Developer and IT Consultant">
+  return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" role="img" aria-label="Fred Kamm - Vibe Coding Developer and Full-Stack Web Apps">
 <style>
 .glow{{animation:pulse 6s ease-in-out infinite}}@keyframes pulse{{0%,100%{{opacity:.55}}50%{{opacity:1}}}}
 .grid{{animation:scroll 3s linear infinite}}@keyframes scroll{{from{{transform:translateY(0)}}to{{transform:translateY(22px)}}}}
@@ -23,15 +23,15 @@ def hero(c):
 <g stroke="rgb({c["grid"]})" stroke-opacity=".22">{vl}<g class="grid">{hl}</g></g>
 <rect class="scan" width="260" height="240" fill="url(#s)"/>
 <text class="name" x="450" y="118" text-anchor="middle" font-family="{FONT}" font-size="62" font-weight="800" letter-spacing="8" fill="url(#t)">FRED KAMM</text>
-<text class="sub" x="450" y="158" text-anchor="middle" font-family="{MONO}" font-size="16" letter-spacing="3" fill="{c["sub"]}">FULL-STACK WEB DEVELOPER · IT CONSULTANT</text>
+<text class="sub" x="450" y="158" text-anchor="middle" font-family="{MONO}" font-size="16" letter-spacing="3" fill="{c["sub"]}">VIBE CODING DEVELOPER · FULL-STACK WEB APPS</text>
 </g><rect width="899" height="239" x=".5" y=".5" rx="14" fill="none" stroke="{c["line"]}"/></svg>'''
 def term(c):
   L=[[("$ ","#00b4ff"),("whoami",c["fg"])],[("const ",c["k"]),("fred",c["v"]),(" = {",c["fg"])],
-   [("  role",c["p"]),(": ",c["fg"]),('"Full-Stack Web Developer"',c["s"]),(",",c["fg"])],
-   [("  company",c["p"]),(": ",c["fg"]),('"Proactive Performance Solutions Inc."',c["s"]),(",",c["fg"])],
+   [("  role",c["p"]),(": ",c["fg"]),('"Vibe Coding Developer"',c["s"]),(",",c["fg"])],
    [("  location",c["p"]),(": ",c["fg"]),('"Pennsylvania"',c["s"]),(",",c["fg"])],
-   [("  focus",c["p"]),(": [",c["fg"]),('"client websites", "IT consulting", "edge apps"',c["s"]),("],",c["fg"])],
-   [("  stack",c["p"]),(": [",c["fg"]),('"React", "TypeScript", "Node", "Cloudflare"',c["s"]),("],",c["fg"])],
+   [("  focus",c["p"]),(": [",c["fg"]),('"full-stack apps", "client websites", "3D and games"',c["s"]),("],",c["fg"])],
+   [("  stack",c["p"]),(": [",c["fg"]),('"React", "TypeScript", "Python", "Cloudflare"',c["s"]),("],",c["fg"])],
+   [("  tools",c["p"]),(": [",c["fg"]),('"Cursor", "Grok Bot", "Blender", "Unreal"',c["s"]),("],",c["fg"])],
    [("  onGitHub",c["p"]),(": ",c["fg"]),('"since 2022"',c["s"])],[("};",c["fg"])]]
   rows=[];cw=8.6
   for i,l in enumerate(L):
@@ -39,7 +39,7 @@ def term(c):
     sp="".join(f'<tspan fill="{col}">{x}</tspan>' for x,col in l)
     rows.append(f'<clipPath id="c{i}"><rect x="24" y="{y-17}" height="24" width="0"><animate attributeName="width" from="0" to="{n*cw+6:.0f}" begin="{d:.2f}s" dur="{max(.25,n*0.012):.2f}s" fill="freeze"/></rect></clipPath><text x="28" y="{y}" clip-path="url(#c{i})" xml:space="preserve">{sp}</text>')
   last=72+(len(L)-1)*24;H=last+28
-  return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{H}" viewBox="0 0 900 {H}" role="img" aria-label="whoami: Fred Kamm, Full-Stack Web Developer at Proactive Performance Solutions Inc., Pennsylvania">
+  return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{H}" viewBox="0 0 900 {H}" role="img" aria-label="whoami: Fred Kamm, Vibe Coding Developer in Pennsylvania">
 <style>text{{font-family:{MONO};font-size:14px}}.cur{{animation:b 1s step-end infinite}}@keyframes b{{50%{{opacity:0}}}}</style>
 <rect x=".5" y=".5" width="899" height="{H-1}" rx="10" fill="{c["panel"]}" stroke="{c["line"]}"/>
 <path d="M1 11a10 10 0 0 1 10-10h878a10 10 0 0 1 10 10v27H1z" fill="{c["bar"]}"/>
@@ -49,10 +49,10 @@ def term(c):
 <g opacity="0"><animate attributeName="opacity" to="1" begin="{0.3+(len(L)-1)*0.45+0.3:.2f}s" dur="0.01s" fill="freeze"/><rect class="cur" x="{28+2*cw+2:.0f}" y="{last-14}" width="9" height="18" fill="#00b4ff"/></g>
 </svg>'''
 def services(c):
-  it=[("Full-Stack Web Apps","React &amp; TypeScript front ends,","Node and edge APIs"),("IT Consulting","Through Proactive Performance","Solutions Inc."),("Client Websites","Fast, SEO-ready sites for","small businesses"),("Edge &amp; Data","Cloudflare Workers, D1,","API integrations")]
-  ic=['<rect x="0" y="2" width="28" height="19" rx="3"/><path d="M9 26h10M14 21v5"/>','<rect x="3" y="0" width="22" height="26" rx="2"/><path d="M8 6h4M16 6h4M8 12h4M16 12h4M12 26v-6h4v6"/>','<circle cx="14" cy="13" r="12"/><path d="M2 13h24M14 1c5 5 5 19 0 24M14 1c-5 5-5 19 0 24"/>','<path d="M16 0 4 15h10l-2 12 12-16h-10z"/>']
+  it=[("Full-Stack Web Apps","React and TypeScript front ends,","Node and edge APIs"),("Client Websites","Fast, SEO-ready sites for","small businesses"),("3D Visuals &amp; Games","Blender, Unreal Engine 5,","and Python"),("Cloudflare Edge Apps","Workers + D1 at the edge,","APIs and data")]
+  ic=['<rect x="0" y="2" width="28" height="19" rx="3"/><path d="M9 26h10M14 21v5"/>','<circle cx="14" cy="13" r="12"/><path d="M2 13h24M14 1c5 5 5 19 0 24M14 1c-5 5-5 19 0 24"/>','<path d="M14 1 26 8v12L14 27 2 20V8z"/><path d="M14 1v12M2 8l12 5 12-5M14 13v14"/>','<path d="M16 0 4 15h10l-2 12 12-16h-10z"/>']
   g="".join(f'<g transform="translate({i*225},0)"><rect x=".5" y=".5" width="213" height="139" rx="10" fill="{c["panel"]}" stroke="{c["line"]}"/><rect x="16" width="181" height="2" fill="#00b4ff"><animate attributeName="opacity" values=".35;1;.35" dur="4s" begin="{i*.6}s" repeatCount="indefinite"/></rect><g transform="translate(18,20)" fill="none" stroke="#00b4ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">{ic[i]}</g><text x="18" y="80" font-family="{FONT}" font-weight="700" font-size="15" fill="{c["fg"]}">{a}</text><text x="18" y="102" font-family="{FONT}" font-size="12.5" fill="{c["mut"]}">{b}</text><text x="18" y="120" font-family="{FONT}" font-size="12.5" fill="{c["mut"]}">{d}</text></g>' for i,(a,b,d) in enumerate(it))
-  return f'<svg xmlns="http://www.w3.org/2000/svg" width="889" height="140" viewBox="0 0 889 140" role="img" aria-label="What I do: full-stack web apps, IT consulting, client websites, edge and data">{g}</svg>'
+  return f'<svg xmlns="http://www.w3.org/2000/svg" width="889" height="140" viewBox="0 0 889 140" role="img" aria-label="What I do: full-stack web apps, client websites, 3D visuals and games, Cloudflare edge apps">{g}</svg>'
 if __name__=="__main__":
   import os;os.chdir(os.path.join(os.path.dirname(__file__),".."))
   for t,c in T.items():
